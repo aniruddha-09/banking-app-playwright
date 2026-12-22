@@ -1,12 +1,12 @@
 # Banking App & Playwright E2E Suite
 
-A recruiter-ready portfolio project that pairs a **Fintech Banking App** with a production-style **Playwright** UI and API test framework. The app is a Next.js App Router dashboard for demo checking and savings accounts; the suite covers authentication, transfers, the ledger, cards, network faults, and Zod API contracts.
+Next.js App Router banking dashboard paired with a Playwright UI and API test suite. The app covers demo checking and savings accounts; the tests cover authentication, transfers, the ledger, cards, network faults, and Zod API contracts.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  Recruiter[Browser / Recruiter] --> UI[Next.js App Router UI]
+  Browser[Browser] --> UI[Next.js App Router UI]
   Playwright[Playwright API + E2E] --> UI
   Playwright --> API[Route Handlers]
   UI --> API
@@ -18,7 +18,7 @@ flowchart LR
 
 The Next.js server owns both the UI and the JSON API. Automated tests reset the in-memory store before each case so balances, freezes, and ledger rows stay deterministic. Sessions are HMAC-signed cookies, so a store reset does not invalidate Playwright `storageState`.
 
-## Product features
+## Features
 
 - Demo login with seeded credentials shown on the sign-in screen, cookie sessions, logout, and protected routes
 - Dashboard with checking and savings balances, recent activity, and monthly inflow / outflow
@@ -32,7 +32,7 @@ Demo credentials:
 - Email: `alex.chen@demo.bank`
 - Password: `DemoPass123!`
 
-## Test automation architecture
+## Test strategy
 
 | Layer | What it proves |
 | --- | --- |
@@ -55,25 +55,8 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) and sign in with the demo credentials above.
 
+```bash
+npm test
+```
+
 `POST /api/test/reset` restores seed data outside production. Playwright sets `ENABLE_TEST_RESET=true` so the same endpoint works against a production `next start` process in CI.
-
-## Scripts
-
-| Script | Purpose |
-| --- | --- |
-| `npm run dev` | Start the Next.js app locally |
-| `npm run lint` | ESLint and `tsc --noEmit` |
-| `npm run build` | Production build |
-| `npm start` | Serve the production build |
-| `npm test` | Run the full Playwright API + E2E suite |
-| `npm run test:api` | API and contract specs only |
-| `npm run test:e2e` | Browser specs only |
-| `npm run test:report` | Open the last HTML report |
-
-## Suggested GitHub topics
-
-`playwright` `nextjs` `typescript` `fintech` `test-automation` `sdet` `e2e-testing` `page-object-model` `api-testing` `banking`
-
-## License
-
-MIT © 2026 Aniruddha Yadav
