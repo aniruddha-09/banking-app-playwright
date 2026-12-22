@@ -8,7 +8,7 @@ export class DashboardPage {
   }
 
   heading() {
-    return this.page.getByRole("heading", { name: "Dashboard" });
+    return this.page.getByRole("heading", { name: "Overview" });
   }
 
   checkingBalance() {
@@ -32,6 +32,6 @@ export class DashboardPage {
   }
 
   async logout() {
-    await this.page.getByRole("button", { name: "Log out" }).click();
+    await this.page.getByRole("button", { name: "Sign out" }).click();
   }
 }

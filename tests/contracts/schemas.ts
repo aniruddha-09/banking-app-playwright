@@ -17,6 +17,7 @@ export const accountSchema = z.object({
   last4: z.string().length(4),
   balanceCents: z.number().int(),
   currency: z.literal("USD"),
+  frozen: z.boolean(),
 });
 
 export const accountsResponseSchema = z.object({
@@ -32,7 +33,7 @@ export const transactionSchema = z.object({
   type: z.enum(["credit", "debit"]),
   category: z.string(),
   postedAt: z.string(),
-  status: z.enum(["posted", "pending"]),
+  status: z.enum(["posted", "pending", "pending_review", "rejected", "blocked"]),
 });
 
 export const transactionsResponseSchema = z.object({
@@ -74,11 +75,43 @@ export const transferSchema = z.object({
   amountCents: z.number().int().positive(),
   memo: z.string(),
   createdAt: z.string(),
+  status: z.enum(["settled", "pending_review", "rejected", "blocked"]),
+  riskScore: z.number().int().nonnegative(),
+  triggeredRules: z.array(z.string()),
 });
 
 export const transferResponseSchema = z.object({
   transfer: transferSchema,
   accounts: z.array(accountSchema).min(2),
+});
+
+export const ledgerLineSchema = z.object({
+  accountId: z.string(),
+  accountName: z.string(),
+  side: z.enum(["debit", "credit"]),
+  amountCents: z.number().int().positive(),
+});
+
+export const journalEntrySchema = z.object({
+  id: z.string(),
+  transferId: z.string().nullable(),
+  postedAt: z.string(),
+  memo: z.string(),
+  lines: z.array(ledgerLineSchema).min(2),
+});
+
+export const ledgerAuditSchema = z.object({
+  balanced: z.boolean(),
+  drift: z.number().int(),
+  totalDebitsCents: z.number().int().nonnegative(),
+  totalCreditsCents: z.number().int().nonnegative(),
+  entryCount: z.number().int().nonnegative(),
+  entries: z.array(journalEntrySchema),
+});
+
+export const riskQueueSchema = z.object({
+  items: z.array(transferSchema),
+  pendingCount: z.number().int().nonnegative(),
 });
 
 export const errorResponseSchema = z.object({

@@ -6,7 +6,6 @@ test.describe("Resilience", () => {
     let failAccounts = true;
     await page.route("**/api/accounts", async (route) => {
       if (failAccounts) {
-        failAccounts = false;
         await route.fulfill({
           status: 500,
           contentType: "application/json",
@@ -20,6 +19,7 @@ test.describe("Resilience", () => {
     const dashboard = new DashboardPage(page);
     await dashboard.goto();
     await expect(dashboard.error()).toContainText("Unable to load accounts.");
+    failAccounts = false;
     await dashboard.retry().click();
     await expect(dashboard.checkingBalance()).toHaveText("$12,480.55");
     await expect(dashboard.error()).toHaveCount(0);

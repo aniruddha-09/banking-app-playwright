@@ -8,7 +8,7 @@ export class TransactionsPage {
   }
 
   heading() {
-    return this.page.getByRole("heading", { name: "Transactions" });
+    return this.page.getByRole("heading", { name: "Ledger & Audit" });
   }
 
   async search(query: string) {

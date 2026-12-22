@@ -4,6 +4,8 @@ import {
   accountsResponseSchema,
   cardResponseSchema,
   cardsResponseSchema,
+  ledgerAuditSchema,
+  riskQueueSchema,
   sessionResponseSchema,
   statsResponseSchema,
   transactionsResponseSchema,
@@ -22,6 +24,8 @@ test.describe("API response contracts", () => {
     transactionsResponseSchema.parse(await (await request.get("/api/transactions")).json());
     statsResponseSchema.parse(await (await request.get("/api/stats")).json());
     cardsResponseSchema.parse(await (await request.get("/api/cards")).json());
+    ledgerAuditSchema.parse(await (await request.get("/api/ledger/audit")).json());
+    riskQueueSchema.parse(await (await request.get("/api/risk-queue")).json());
   });
 
   test("matches the card update contract", async ({ request }) => {

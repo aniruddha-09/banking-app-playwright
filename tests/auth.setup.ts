@@ -14,6 +14,6 @@ setup("authenticate demo user", async ({ page, request }) => {
   await loginPage.goto();
   await loginPage.login(DEMO_EMAIL, DEMO_PASSWORD);
   await expect(page).toHaveURL(/\/dashboard/);
-  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
   await page.context().storageState({ path: authFile });
 });
