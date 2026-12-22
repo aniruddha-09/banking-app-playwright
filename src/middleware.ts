@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { SESSION_COOKIE } from "@/lib/constants";
 
-const PROTECTED_PREFIXES = ["/dashboard", "/transfers", "/transactions", "/cards"];
+const PROTECTED_PREFIXES = ["/dashboard", "/transfers", "/transactions", "/cards", "/risk"];
 
 function redirectTo(request: NextRequest, pathname: string, search = "") {
   return NextResponse.redirect(new URL(`${pathname}${search}`, request.url));
@@ -30,5 +30,13 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/login", "/dashboard/:path*", "/transfers/:path*", "/transactions/:path*", "/cards/:path*"],
+  matcher: [
+    "/",
+    "/login",
+    "/dashboard/:path*",
+    "/transfers/:path*",
+    "/transactions/:path*",
+    "/cards/:path*",
+    "/risk/:path*",
+  ],
 };

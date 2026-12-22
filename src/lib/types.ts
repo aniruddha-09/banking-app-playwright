@@ -1,7 +1,10 @@
 export type AccountType = "checking" | "savings";
 export type TransactionType = "credit" | "debit";
-export type TransactionStatus = "posted" | "pending";
+export type TransactionStatus = "posted" | "pending" | "pending_review" | "rejected" | "blocked";
 export type CardBrand = "Visa";
+export type TransferStatus = "settled" | "pending_review" | "rejected" | "blocked";
+export type RiskDecision = "approve" | "review" | "block";
+export type LedgerSide = "debit" | "credit";
 
 export type User = {
   id: string;
@@ -16,6 +19,7 @@ export type Account = {
   last4: string;
   balanceCents: number;
   currency: "USD";
+  frozen: boolean;
 };
 
 export type Transaction = {
@@ -50,6 +54,36 @@ export type Transfer = {
   amountCents: number;
   memo: string;
   createdAt: string;
+  status: TransferStatus;
+  riskScore: number;
+  triggeredRules: string[];
+};
+
+export type LedgerLine = {
+  accountId: string;
+  accountName: string;
+  side: LedgerSide;
+  amountCents: number;
+};
+
+export type JournalEntry = {
+  id: string;
+  transferId: string | null;
+  postedAt: string;
+  memo: string;
+  lines: LedgerLine[];
+};
+
+export type RiskRuleHit = {
+  id: string;
+  label: string;
+  detail: string;
+};
+
+export type RiskEvaluation = {
+  decision: RiskDecision;
+  riskScore: number;
+  triggeredRules: RiskRuleHit[];
 };
 
 export type SessionUser = User;

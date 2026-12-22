@@ -1,3 +1,4 @@
+import { StatusPill, transactionStatusLabel } from "@/components/StatusPill";
 import { formatDate, formatSignedUsd } from "@/lib/money";
 import type { Account, Transaction } from "@/lib/types";
 
@@ -14,14 +15,14 @@ export function TransactionsTable({
 
   if (transactions.length === 0) {
     return (
-      <p className="rounded-xl border border-line bg-white px-4 py-8 text-center text-sm text-muted">
+      <p className="rounded-lg border border-line bg-white px-4 py-8 text-center text-sm text-muted">
         No transactions match the current filters.
       </p>
     );
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-line bg-white">
+    <div className="overflow-x-auto rounded-lg border border-line bg-white">
       <table className="min-w-full text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="border-b border-line bg-background text-xs uppercase tracking-wide text-muted">
@@ -38,6 +39,9 @@ export function TransactionsTable({
             <th scope="col" className="hidden px-4 py-3 font-medium md:table-cell">
               Account
             </th>
+            <th scope="col" className="px-4 py-3 font-medium">
+              Status
+            </th>
             <th scope="col" className="px-4 py-3 text-right font-medium">
               Amount
             </th>
@@ -48,7 +52,7 @@ export function TransactionsTable({
             <tr key={txn.id} className="border-b border-line last:border-0">
               <td className="whitespace-nowrap px-4 py-3 text-muted">{formatDate(txn.postedAt)}</td>
               <td className="px-4 py-3">
-                <p className="font-medium">{txn.merchant}</p>
+                <p className="font-medium text-foreground">{txn.merchant}</p>
                 <p className="text-xs text-muted">{txn.memo}</p>
                 <p className="text-xs text-muted sm:hidden">{txn.category}</p>
               </td>
@@ -56,8 +60,11 @@ export function TransactionsTable({
               <td className="hidden px-4 py-3 text-muted md:table-cell">
                 {accountName.get(txn.accountId) ?? txn.accountId}
               </td>
+              <td className="px-4 py-3">
+                <StatusPill label={transactionStatusLabel(txn.status)} />
+              </td>
               <td
-                className={`whitespace-nowrap px-4 py-3 text-right font-medium ${
+                className={`money whitespace-nowrap px-4 py-3 text-right font-medium ${
                   txn.type === "credit" ? "text-credit" : "text-foreground"
                 }`}
               >

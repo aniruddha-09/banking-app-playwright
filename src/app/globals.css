@@ -1,27 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4f6f8;
-  --foreground: #122033;
-  --navy: #0b1f33;
-  --muted: #5b6b7c;
-  --line: #e4e8ee;
-  --accent: #0f6e56;
-  --accent-hover: #0c5a46;
-  --danger: #b42318;
-  --credit: #0f7b4c;
+  --background: #fafafb;
+  --surface: #ffffff;
+  --foreground: #09090b;
+  --muted: #52525b;
+  --line: #e4e4e7;
+  --accent: #3730a3;
+  --accent-hover: #312e81;
+  --danger: #be123c;
+  --credit: #047857;
+  --warning: #b45309;
+  --sidebar: #ffffff;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --color-navy: var(--navy);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-danger: var(--danger);
   --color-credit: var(--credit);
+  --color-warning: var(--warning);
+  --color-sidebar: var(--sidebar);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -37,7 +41,13 @@ body {
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
+.tabular-nums,
+.money {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
 :focus-visible {
-  outline: 2px solid #0f6e56;
+  outline: 2px solid #3730a3;
   outline-offset: 2px;
 }

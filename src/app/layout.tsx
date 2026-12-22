@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Fintech Banking App",
   description:
-    "A clean fintech banking dashboard with transfers, cards, and a Playwright-tested API.",
+    "Institutional banking workspace with a double-entry ledger, risk review, and Playwright coverage.",
 };
 
 export default function RootLayout({

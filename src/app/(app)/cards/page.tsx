@@ -3,6 +3,7 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { ErrorBanner } from "@/components/ErrorBanner";
 import { LoadingState } from "@/components/LoadingState";
+import { StatusPill } from "@/components/StatusPill";
 import { api, ApiError } from "@/lib/client-api";
 import { CARD_LIMIT_MAX_CENTS, CARD_LIMIT_MIN_CENTS } from "@/lib/constants";
 import { formatUsd, parseAmountToCents } from "@/lib/money";
@@ -101,7 +102,7 @@ export default function CardsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">Cards</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Cards</h1>
         <p className="text-sm text-muted">Freeze the virtual debit card and manage the monthly spending limit.</p>
       </div>
 
@@ -110,48 +111,51 @@ export default function CardsPage() {
 
       {card ? (
         <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <article className="rounded-2xl bg-navy p-6 text-white shadow-sm">
-            <p className="text-sm text-white/70">Virtual debit</p>
+          <article className="rounded-lg bg-zinc-950 p-6 text-white">
+            <p className="text-sm text-zinc-300">Virtual debit</p>
             <p className="mt-8 font-mono text-xl tracking-[0.2em]">•••• •••• •••• {card.last4}</p>
             <div className="mt-8 flex items-end justify-between text-sm">
               <div>
-                <p className="text-white/60">Cardholder</p>
+                <p className="text-zinc-400">Cardholder</p>
                 <p>{card.holderName}</p>
               </div>
               <div>
-                <p className="text-white/60">Expires</p>
+                <p className="text-zinc-400">Expires</p>
                 <p>{card.expiry}</p>
               </div>
               <p className="font-semibold">{card.brand}</p>
             </div>
           </article>
 
-          <div className="space-y-4 rounded-2xl border border-line bg-white p-6 shadow-sm">
+          <div className="space-y-4 rounded-lg border border-line bg-white p-6">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm text-muted">Card status</p>
-                <p className="text-lg font-semibold" data-testid="card-status">
-                  {card.frozen ? "Frozen" : "Active"}
-                </p>
+                <div className="mt-1 flex items-center gap-2">
+                  <p className="text-lg font-semibold" data-testid="card-status">
+                    {card.frozen ? "Frozen" : "Active"}
+                  </p>
+                  <StatusPill label={card.frozen ? "Frozen" : "Active"} />
+                </div>
               </div>
               <button
                 type="button"
                 onClick={() => void toggleFreeze()}
                 disabled={saving}
-                className="inline-flex h-10 items-center justify-center rounded-lg border border-line px-4 text-sm font-medium hover:bg-background disabled:opacity-60"
+                className="inline-flex h-10 items-center justify-center rounded-md border border-line px-4 text-sm font-medium hover:bg-background disabled:opacity-60"
               >
                 {card.frozen ? "Unfreeze card" : "Freeze card"}
               </button>
             </div>
 
             <dl className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl bg-background px-4 py-3">
+              <div className="rounded-md bg-background px-4 py-3">
                 <dt className="text-sm text-muted">Spent this month</dt>
-                <dd className="mt-1 font-medium">{formatUsd(card.spentThisMonthCents)}</dd>
+                <dd className="money mt-1 font-medium">{formatUsd(card.spentThisMonthCents)}</dd>
               </div>
-              <div className="rounded-xl bg-background px-4 py-3">
+              <div className="rounded-md bg-background px-4 py-3">
                 <dt className="text-sm text-muted">Current limit</dt>
-                <dd className="mt-1 font-medium">{formatUsd(card.monthlyLimitCents)}</dd>
+                <dd className="money mt-1 font-medium">{formatUsd(card.monthlyLimitCents)}</dd>
               </div>
             </dl>
 
@@ -165,25 +169,25 @@ export default function CardsPage() {
                   inputMode="decimal"
                   value={limit}
                   onChange={(event) => setLimit(event.target.value)}
-                  className="h-11 w-full rounded-lg border border-line px-3 text-sm"
+                  className="money h-11 w-full rounded-md border border-line px-3 text-sm"
                 />
               </div>
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex h-10 items-center justify-center rounded-lg bg-accent px-4 text-sm font-medium text-white hover:bg-accent-hover disabled:opacity-60"
+                className="inline-flex h-10 items-center justify-center rounded-md bg-accent px-4 text-sm font-medium text-white hover:bg-accent-hover disabled:opacity-60"
               >
                 Update limit
               </button>
             </form>
 
             {formError ? (
-              <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-danger">
+              <p role="alert" className="rounded-md bg-rose-50 px-3 py-2 text-sm text-danger">
                 {formError}
               </p>
             ) : null}
             {success ? (
-              <p role="status" className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-credit">
+              <p role="status" className="rounded-md bg-emerald-50 px-3 py-2 text-sm text-credit">
                 {success}
               </p>
             ) : null}

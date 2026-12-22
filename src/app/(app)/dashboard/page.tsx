@@ -52,11 +52,11 @@ export default function DashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold">Dashboard</h1>
-          <p className="text-sm text-muted">Balances, cash flow, and the latest ledger activity.</p>
+          <h1 className="text-2xl font-semibold tracking-tight">Overview</h1>
+          <p className="text-sm text-muted">Balances, cash flow, and the latest settled activity.</p>
         </div>
         <Link href="/transfers" className="text-sm font-medium text-accent hover:underline">
-          Transfer money
+          New transfer
         </Link>
       </div>
 
@@ -67,13 +67,13 @@ export default function DashboardPage() {
         <>
           <section aria-label="Account balances" className="grid gap-4 md:grid-cols-2">
             {data.accounts.map((account) => (
-              <article key={account.id} className="rounded-2xl border border-line bg-white p-5 shadow-sm">
+              <article key={account.id} className="rounded-lg border border-line bg-white p-5">
                 <p className="text-sm text-muted">{account.name}</p>
                 <p className="mt-1 text-xs uppercase tracking-wide text-muted">
                   {account.type} · •••• {account.last4}
                 </p>
                 <p
-                  className="mt-4 text-3xl font-semibold tracking-tight"
+                  className="money mt-4 text-3xl font-semibold tracking-tight"
                   data-testid={`account-balance-${account.type}`}
                 >
                   {formatUsd(account.balanceCents)}
@@ -83,15 +83,15 @@ export default function DashboardPage() {
           </section>
 
           <section aria-label="Monthly cash flow" className="grid gap-4 sm:grid-cols-2">
-            <article className="rounded-2xl border border-line bg-white p-5">
+            <article className="rounded-lg border border-line bg-white p-5">
               <p className="text-sm text-muted">Monthly inflow</p>
-              <p className="mt-2 text-2xl font-semibold text-credit" data-testid="monthly-inflow">
+              <p className="money mt-2 text-2xl font-semibold text-credit" data-testid="monthly-inflow">
                 {formatUsd(data.monthlyInflowCents)}
               </p>
             </article>
-            <article className="rounded-2xl border border-line bg-white p-5">
+            <article className="rounded-lg border border-line bg-white p-5">
               <p className="text-sm text-muted">Monthly outflow</p>
-              <p className="mt-2 text-2xl font-semibold" data-testid="monthly-outflow">
+              <p className="money mt-2 text-2xl font-semibold" data-testid="monthly-outflow">
                 {formatUsd(data.monthlyOutflowCents)}
               </p>
             </article>

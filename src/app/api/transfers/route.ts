@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { handleStoreError, isErrorResponse, jsonError, requireApiUser } from "@/lib/http";
+import { handleStoreError, isErrorResponse, jsonError, requireApiUser, withChaos } from "@/lib/http";
 import { createTransfer } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -9,6 +9,11 @@ export async function POST(request: Request) {
     const user = await requireApiUser();
     if (isErrorResponse(user)) {
       return user;
+    }
+
+    const chaos = await withChaos(request);
+    if (chaos) {
+      return chaos;
     }
 
     let body: {
@@ -28,7 +33,7 @@ export async function POST(request: Request) {
       return jsonError(400, "fromAccountId and amountCents are required.", "INVALID_TRANSFER");
     }
 
-    const result = createTransfer(
+    const result = await createTransfer(
       {
         fromAccountId: body.fromAccountId,
         toAccountId: typeof body.toAccountId === "string" ? body.toAccountId : undefined,
@@ -39,7 +44,13 @@ export async function POST(request: Request) {
       request.headers.get("Idempotency-Key") ?? undefined,
     );
 
-    return NextResponse.json(result, { status: 201 });
+    return NextResponse.json(
+      { transfer: result.transfer, accounts: result.accounts },
+      {
+        status: result.httpStatus,
+        headers: result.replayed ? { "Idempotent-Replayed": "true" } : undefined,
+      },
+    );
   } catch (error) {
     return handleStoreError(error);
   }
