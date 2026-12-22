@@ -2,6 +2,8 @@
 
 Next.js App Router banking dashboard paired with a Playwright UI and API test suite. The app covers demo checking and savings accounts; the tests cover authentication, transfers, the ledger, cards, network faults, and Zod API contracts.
 
+[Live Playwright Test Report](https://aniruddha-09.github.io/banking-app-playwright/)
+
 ## Architecture
 
 ```mermaid
